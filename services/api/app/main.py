@@ -1,14 +1,15 @@
 # app/main.py
 import httpx
-from fastapi import FastAPI, Response
+from fastapi import FastAPI, Response, Depends
 from sqlalchemy import text
 from app.config import settings
 from app.db import engine
+from app.security import require_api_key
 
 app = FastAPI(title="aca-ai api")
 
 
-@app.get("/ping")
+@app.get("/ping", dependencies=[Depends(require_api_key)])
 def ping():
     return {"ok": "True"}
 
