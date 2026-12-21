@@ -4,8 +4,20 @@ x-defaults: &defaults
   restart: unless-stopped
   env_file: .env
   networks: [ai]
+volumes:
+  caddy_data:
+  caddy_config:
 
 services:
+  caddy:
+    <<: *defaults
+    image: caddy:2
+    ports: ["443:443"]
+    volumes:
+      - ./caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on: [api]
   api:
     <<: *defaults
     build: ./services/api
