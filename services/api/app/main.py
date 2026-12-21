@@ -5,8 +5,15 @@ from sqlalchemy import text
 from app.config import settings
 from app.db import engine
 from app.security import require_api_key
+from app.limiter import limiter
+from slowapi import _rate_limit_exceeded_handler
+from slowapi.errors import RateLimitExceeded
+from slowapi.middleware import SlowAPIMiddleware
 
 app = FastAPI(title="aca-ai api")
+app.state.limiter = limiter
+app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
+app.add_middleware(SlowAPIMiddleware)
 
 
 @app.get("/ping", dependencies=[Depends(require_api_key)])
@@ -15,6 +22,7 @@ def ping():
 
 
 @app.get("/health")
+@limiter.exempt
 def health(response: Response):
     status = {"db": "error", "llm": "error"}
     try:

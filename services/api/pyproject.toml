@@ -14,7 +14,8 @@ dependencies = [
     "sqlalchemy",
     "psycopg[binary]",
     "alembic",
-    "httpx"
+    "httpx",
+    "slowapi"
 ]
 
 [tool.setuptools.packages.find]
