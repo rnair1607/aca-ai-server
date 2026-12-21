@@ -13,7 +13,8 @@ dependencies = [
     "pydantic-settings",
     "sqlalchemy",
     "psycopg[binary]",
-    "alembic"
+    "alembic",
+    "httpx"
 ]
 
 [tool.setuptools.packages.find]

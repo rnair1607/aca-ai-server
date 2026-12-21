@@ -1,6 +1,4 @@
 # app/main.py
-from fastapi import FastAPI
-
 import httpx
 from fastapi import FastAPI, Response
 from sqlalchemy import text
@@ -25,7 +23,7 @@ def health(response: Response):
     except Exception:
         pass
     try:
-        r = httpx.get(f"{settings.llm_base_url}/health", timeout=5000)
+        r = httpx.get(f"{settings.llm_base_url}/health", timeout=2)
         if r.status_code == 200:
             status["llm"] = "ok"
     except httpx.HTTPError:
