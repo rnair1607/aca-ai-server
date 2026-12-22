@@ -17,8 +17,11 @@ services:
     command: ["--config", "/app/config.yaml", "--port", "4000"]
     environment:
       LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY}
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/litellm
     ports: ["127.0.0.1:4000:4000"]
-    depends_on: { llama-swap: { condition: service_healthy } }
+    depends_on:
+      llama-swap: { condition: service_healthy }
+      postgres: { condition: service_healthy }
   caddy:
     <<: *defaults
     image: caddy:2
