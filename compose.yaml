@@ -9,6 +9,16 @@ volumes:
   caddy_config:
 
 services:
+  litellm:
+    image: litellm/litellm:1.114.2
+    <<: *defaults
+    volumes:
+      - ./services/litellm/config.yaml:/app/config.yaml:ro
+    command: ["--config", "/app/config.yaml", "--port", "4000"]
+    environment:
+      LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY}
+    ports: ["127.0.0.1:4000:4000"]
+    depends_on: { llama-swap: { condition: service_healthy } }
   caddy:
     <<: *defaults
     image: caddy:2

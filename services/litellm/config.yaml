@@ -1,0 +1,16 @@
+model_list:
+  - model_name: local-vl
+    litellm_params:
+      model: openai/qwen-4b-vl
+      api_base: http://llama-swap:8080/v1
+      api_key: "none"
+      timeout: 600
+  - model_name: local-reason
+    litellm_params:
+      model: openai/qwen-9b
+      api_base: http://llama-swap:8080/v1
+      api_key: "none"
+      timeout: 600
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
