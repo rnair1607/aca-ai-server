@@ -32,7 +32,9 @@ def health(response: Response):
     except Exception:
         pass
     try:
-        r = httpx.get(f"{settings.llm_base_url}/health", timeout=2)
+        r = httpx.get(
+            f"{settings.llm_base_url.removesuffix(f"/v1")}/health/liveliness", timeout=2
+        )
         if r.status_code == 200:
             status["llm"] = "ok"
     except httpx.HTTPError:

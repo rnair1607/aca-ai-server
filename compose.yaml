@@ -35,8 +35,12 @@ services:
     <<: *defaults
     build: ./services/api
     ports: ["127.0.0.1:8000:8000"]
+    environment:
+      LLM_BASE_URL: http://litellm:4000/v1
+      LLM_API_KEY: ${LITELLM_API_KEY}
     depends_on:
       postgres: { condition: service_healthy }
+      litellm: { condition: service_started }
     healthcheck:
       test:
         [
