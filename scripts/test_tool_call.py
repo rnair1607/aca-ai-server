@@ -37,7 +37,6 @@ def post(messages):
 
 msgs = [{"role": "user", "content": "What is the price of AAPL?"}]
 first = post(msgs)
-
 print(first["finish_reason"], first["message"].get("tool_calls"))
 call = first["message"]["tool_calls"][0]
 msgs.append(first["message"])
