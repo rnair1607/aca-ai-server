@@ -9,6 +9,34 @@ volumes:
   caddy_config:
 
 services:
+  gpu-exporter:
+    <<: *defaults
+    image: utkuozdemir/nvidia_gpu_exporter:2.2.0
+    env_file: []
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+  prometheus:
+    <<: *defaults
+    image: prom/prometheus:v3.17.0
+    env_file: []
+    command:
+      [
+        "--config.file=/etc/prometheus/prometheus.yml",
+        "--storage.tsdb.path=/prometheus",
+        "--storage.tsdb.retention.time=90d",
+      ]
+    volumes:
+      - /data/prometheus:/prometheus
+      - ./services/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    ports:
+      - "127.0.0.1:9090:9090"
+    restart: unless-stopped
   litellm:
     image: litellm/litellm:1.114.2
     <<: *defaults
