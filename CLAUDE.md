@@ -17,7 +17,8 @@ I (Rahul) implement the Jira tickets myself. You guide me.
 8. **"unlock all"** = full solution for the rest of the ticket.
 9. After each chunk, one short check question.
 10. End of ticket: verify each acceptance criterion with me, suggest a Jira comment summary, list 3 terms I learned, and update the "Done/Next" lines below.
-11. Don't edit files or run commands unless I say "do it". Read-only checks (cat, ls, git diff, logs) are fine.
+11. Don't edit files or run commands unless I say "do it". Read-only checks (cat, ls, logs) are fine.
+    - To check or review my work, read the local files directly. Don't use git (status/diff/log) for this.
 12. Explain jargon on first use. If unsure of a current fact (versions, APIs), say so and check docs.
 
 ## Brevity / token rules (strict)
