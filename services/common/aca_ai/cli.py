@@ -4,6 +4,7 @@ import argparse
 import json
 import time
 from datetime import datetime, timezone
+from pydantic import ValidationError
 
 from . import food
 from . import config
@@ -20,16 +21,30 @@ def _fmt(t: dict) -> str:
 
 def cmd_food(a):
     out = config.DATA_DIR / "evals" / "food" / "runs.jsonl"
+    ok = 0
     for p in a.images:
         t0 = time.time()
         r = food.identify(p)
-        print(f"== {p}  ({time.time() - t0:.1f}s)\n{r.content}\n-- {_fmt(r.timings)}\n")
+        try:
+            result, error = food.parse(r), None
+        except ValidationError as e:
+            result, error = None, str(e)
+        ok += error is None
+        print(f"== {p}  ({time.time() - t0:.1f}s)\n-- {_fmt(r.timings)}")
+        print(
+            f"Result: {result.model_dump_json(indent=2)}\n"
+            if error is None
+            else f"Error: {error}\nReply: {r.content}\n"
+        )
         if a.save:
             out.parent.mkdir(parents=True, exist_ok=True)
             with out.open("a") as f:
                 f.write(
                     json.dumps(
                         {
+                            "prompt_version": food.PROMPT_VERSION,
+                            "valid": error is None,
+                            "result": result.model_dump() if result else None,
                             "ts": datetime.now(timezone.utc).isoformat(),
                             "image": str(p),
                             "reply": r.content,
@@ -39,6 +54,7 @@ def cmd_food(a):
                     )
                     + "\n"
                 )
+    print(f"{ok}/{len(a.images)} valid")
     if a.save:
         print(f"saved -> {out}")
 

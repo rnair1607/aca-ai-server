@@ -29,6 +29,10 @@ RESPONSE_FORMAT = {
 }
 
 
+def parse(reply: llm.Reply):
+    return schemas.FoodResult.model_validate_json(reply.content)
+
+
 def identify(path: str | Path, **kw) -> llm.Reply:
     url = images.to_data_url(images.prepare(path))
     return llm.vision(
