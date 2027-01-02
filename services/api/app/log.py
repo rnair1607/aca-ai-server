@@ -1,5 +1,13 @@
 import json, logging, sys, time, uuid
 from fastapi import Request
+from prometheus_client import Histogram
+
+LATENCY = Histogram(
+    "api_request_seconds",
+    "Request latency",
+    ["method", "path", "status"],
+    buckets=(0.005, 0.025, 0.1, 0.25, 0.5, 1, 2.5, 5, 10),
+)
 
 
 class JsonFormatter(logging.Formatter):
@@ -25,8 +33,8 @@ log.propagate = False
 
 async def log_requests(request: Request, call_next):
     rid = request.headers.get("X-Request-ID") or uuid.uuid4().hex
-    request.state.log_fields = {}  # later: model, tokens
-    start = time.perf_counter()  # clock that never jumps
+    request.state.log_fields = {}
+    start = time.perf_counter()
 
     def fields(status: int) -> dict:
         return {
@@ -40,6 +48,12 @@ async def log_requests(request: Request, call_next):
 
     try:
         response = await call_next(request)
+        if not request.url.path.startswith(("/health", "/metrics")):
+            route = request.scope.get("route")
+            path = route.path if route else "unmatched"  # bounded label values
+            LATENCY.labels(request.method, path, response.status_code).observe(
+                time.perf_counter() - start
+            )
     except Exception:
         log.exception("unhandled error", extra={"fields": fields(500)})
         raise

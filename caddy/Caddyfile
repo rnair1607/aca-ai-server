@@ -1,5 +1,8 @@
 aca-ai-server.local {
     tls internal
+    handle /api/metrics* {
+        respond "Not Found" 404
+    }
     handle_path /api/* {
         reverse_proxy api:8000
     }
