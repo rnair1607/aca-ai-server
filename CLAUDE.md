@@ -76,5 +76,5 @@ I (Rahul) implement the Jira tickets myself. You guide me.
 - Epics SCRUM-5..12 (P0 Prep … P7 Harden); tasks SCRUM-13..48 = D1..D36; eval subtasks SCRUM-49/50/51
 - P3b CI/CD: epic SCRUM-63, tasks SCRUM-64..67 = D15a..D15d — do right after D15 (SCRUM-27), before P4.
 - P8 Financial Analyst Agent: epic SCRUM-52, tasks SCRUM-53..62 = D37..D46 (read-only, bounded, 9B). Earlier tickets carry "P8 prep" comments — read them when doing D10, D14, D27, D30, D30c, D36.
-- Done: D1–D9. Next: D10 (SCRUM-22) llama-swap.
+- Done: D1–D15 (through SCRUM-27). Next: D15a (SCRUM-64) CI/CD.
 - Fetch tickets with minimal fields (summary, description, status); don't list/search the whole project.
