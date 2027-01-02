@@ -1,3 +1,5 @@
+litellm_settings:
+  callbacks: ["prometheus"]
 model_list:
   - model_name: local-vl
     litellm_params:
@@ -11,6 +13,5 @@ model_list:
       api_base: http://llama-swap:8080/v1
       api_key: "none"
       timeout: 600
-
 general_settings:
   master_key: os.environ/LITELLM_MASTER_KEY

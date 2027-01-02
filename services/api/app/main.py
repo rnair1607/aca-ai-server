@@ -10,12 +10,14 @@ from slowapi import _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
 from slowapi.middleware import SlowAPIMiddleware
 from app.log import log_requests
+from prometheus_client import make_asgi_app
 
 app = FastAPI(title="aca-ai api")
 app.state.limiter = limiter
 app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 app.add_middleware(SlowAPIMiddleware)
 app.middleware("http")(log_requests)
+app.mount("/metrics", make_asgi_app())
 
 
 @app.get("/ping", dependencies=[Depends(require_api_key)])

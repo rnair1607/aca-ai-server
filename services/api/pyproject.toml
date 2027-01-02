@@ -15,7 +15,8 @@ dependencies = [
     "psycopg[binary]",
     "alembic",
     "httpx",
-    "slowapi"
+    "slowapi",
+    "prometheus-client"
 ]
 
 [tool.setuptools.packages.find]

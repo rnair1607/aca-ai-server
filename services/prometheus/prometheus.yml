@@ -2,3 +2,9 @@ global: { scrape_interval: 30s }
 scrape_configs:
   - job_name: gpu
     static_configs: [{ targets: ["gpu-exporter:9835"] }]
+
+  - job_name: api
+    static_configs: [{ targets: ["api:8000"] }]
+
+  - job_name: litellm
+    static_configs: [{ targets: ["litellm:4000"] }]
