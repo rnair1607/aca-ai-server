@@ -5,6 +5,7 @@ aca_ai/config.py
 aca_ai/food.py
 aca_ai/images.py
 aca_ai/llm.py
+aca_ai/schemas.py
 aca_ai_server.egg-info/PKG-INFO
 aca_ai_server.egg-info/SOURCES.txt
 aca_ai_server.egg-info/dependency_links.txt
