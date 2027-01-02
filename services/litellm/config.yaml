@@ -1,5 +1,6 @@
 litellm_settings:
   callbacks: ["prometheus"]
+  require_auth_for_metrics_endpoint: false
 model_list:
   - model_name: local-vl
     litellm_params:
