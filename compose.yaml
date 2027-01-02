@@ -9,6 +9,16 @@ volumes:
   caddy_config:
 
 services:
+  grafana:
+    <<: *defaults
+    image: grafana/grafana:13.0
+    env_file: []
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD}
+    volumes:
+      - /data/grafana:/var/lib/grafana # HDD, owned by uid 472
+      - ./services/grafana/datasources:/etc/grafana/provisioning/datasources:ro
+    ports: ["127.0.0.1:3000:3000"]
   gpu-exporter:
     <<: *defaults
     image: utkuozdemir/nvidia_gpu_exporter:2.2.0
